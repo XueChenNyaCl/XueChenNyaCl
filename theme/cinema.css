@@ -121,3 +121,12 @@ section.cinematic-hero:first-child {
                 linear-gradient(0deg, rgb(15 16 20 / .48), transparent 65%);
   }
 }
+
+@media (min-width: 761px) {
+  :root { --header-height: 64px; }
+  section.cinematic-hero:first-child { min-height: clamp(460px, 40vw, 600px); }
+  .scene-image { object-position: 68% center; }
+  .scene-shade { background: linear-gradient(90deg, rgb(15 16 20 / .88), rgb(20 21 26 / .55) 36%, rgb(20 21 26 / .12) 72%), linear-gradient(0deg, rgb(15 16 20 / .38), transparent 65%); }
+  .cinematic-content { padding: 36px 24px; }
+  .cinematic-content h1 { font-size: clamp(4rem, 6.4vw, 5.4rem); }
+}
