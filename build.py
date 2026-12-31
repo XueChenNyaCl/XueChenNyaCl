@@ -2,6 +2,7 @@ from pathlib import Path
 from html import escape
 import json
 import shutil
+import sys
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
@@ -93,3 +94,11 @@ if (ROOT / "CNAME").exists():
     shutil.copyfile(ROOT / "CNAME", OUT / "CNAME")
 write(".nojekyll", "")
 print(f"Built {len(posts)} posts in {OUT}")
+
+if "--sync-root" in sys.argv:
+    for name in ("index.html", "archive.html", "about.html"):
+        shutil.copyfile(OUT / name, ROOT / name)
+    (ROOT / "posts").mkdir(exist_ok=True)
+    for page in (OUT / "posts").glob("*.html"):
+        shutil.copyfile(page, ROOT / "posts" / page.name)
+    print("Synchronized root pages")

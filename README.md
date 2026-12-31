@@ -23,3 +23,7 @@ python3 -m http.server 8000 --directory _site
 推送到 main 或 master 后，GitHub Actions 构建并发布 `_site`。GitHub Pages 的构建来源应设为 GitHub Actions。生成目录无需提交。
 
 文章为根据项目技术方向编写的示例手记，可继续修改。发布前请检查内容是否适合公开。
+
+## 根目录页面同步
+
+修改文章或站点后，运行 `python3 build.py --sync-root`，并提交生成的根目录页面。GitHub Actions 仍从 `_site` 发布。
