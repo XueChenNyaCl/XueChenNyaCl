@@ -58,11 +58,11 @@ def write(name, text):
 def shell(title, body, active="", prefix=""):
     links = [
         ("home", "index.html", "首页"),
-        ("projects", "index.html#projects", "项目实践"),
+        ("projects", "#projects" if active == "home" else "index.html#projects", "项目实践"),
         ("archive", "archive.html", "文章"),
     ]
     nav = "".join(
-        f'<a href="{prefix}{url}"' + (' aria-current="page"' if key == active else '') + f'>{label}</a>'
+        f'<a data-nav="{key}" href="{prefix}{url}"' + (' aria-current="page"' if key == active else '') + f'>{label}</a>'
         for key, url, label in links
     )
     return f"""<!doctype html>
@@ -75,6 +75,7 @@ def shell(title, body, active="", prefix=""):
 <link rel="icon" type="image/svg+xml" href="{prefix}theme/favicon.svg">
 <link rel="stylesheet" href="{prefix}theme/simple.css">
 <link rel="stylesheet" href="{prefix}theme/site.css">
+<link rel="stylesheet" href="{prefix}theme/cinema.css">
 <script defer src="{prefix}theme/site.js"></script>
 </head>
 <body>
@@ -83,7 +84,7 @@ def shell(title, body, active="", prefix=""):
 <a class="brand" href="{prefix}index.html"><span class="brand-mark" aria-hidden="true">S</span>{e(site['name'])}</a>
 <nav aria-label="主导航">{nav}</nav>
 </div></header>
-<main id="main" class="page">{body}</main>
+<main id="main" class="page {'home-page' if active == 'home' else ''}">{body}</main>
 <footer class="site-footer"><div class="footer-inner"><span>{e(site['title'])}</span><span>个人主页与技术手记</span></div></footer>
 </body></html>"""
 
@@ -95,32 +96,33 @@ def row(p):
 </a>"""
 
 
-home = f"""<section class="resume-hero">
-<div class="intro">
-<p class="intro-label">个人主页</p>
+home = f"""<section class="cinematic-hero">
+<img class="scene-image" src="theme/night-rail.svg" width="1600" height="680" alt="">
+<div class="scene-shade" aria-hidden="true"></div>
+<div class="cinematic-content"><p class="intro-label">个人主页</p>
 <h1>{e(site['name'])}<span class="name-dot">.</span></h1>
 <p class="role">前端开发与交互设计</p>
 <p class="intro-text">我关注界面如何呈现、交互如何反馈，以及代码如何组织。喜欢用 Vue 和 TypeScript 把想法做成可用的页面，在动效与阅读体验之间寻找平衡。</p>
 <a class="primary-link" href="#projects">查看项目实践 <span aria-hidden="true">→</span></a>
-</div>
-<div class="hero-visual"><img src="theme/layers.svg" width="440" height="320" alt="灰阶的层叠界面示意图"></div>
-</section>
-<section class="resume-section" aria-labelledby="skills-title">
+</div></section>
+<div class="home-content">
+<section data-reveal class="resume-section" aria-labelledby="skills-title">
 <div class="section-title"><h2 id="skills-title">技术与工具</h2></div>
 <div class="skills-grid">
 <div><h3>前端开发</h3><p>Vue 3 · TypeScript · HTML / CSS</p></div>
 <div><h3>交互与动效</h3><p>GSAP · 组件状态 · 响应式布局</p></div>
 <div><h3>工程与发布</h3><p>Vite · Git · Ubuntu / WSL</p></div>
 </div></section>
-<section class="resume-section" id="projects" aria-labelledby="projects-title">
+<section data-reveal class="resume-section" id="projects" aria-labelledby="projects-title">
 <div class="section-title"><h2 id="projects-title">项目实践</h2></div>
 <div class="project-grid">
 <a class="project-card" href="posts/static-publishing.html"><span class="project-kind">个人建站</span><h3>静态博客</h3><p>将文章内容与页面构建分开，使用 GitHub Pages 发布，保留清晰的阅读路径。</p><span class="card-action">阅读建站记录 <span aria-hidden="true">→</span></span></a>
 <a class="project-card" href="posts/vue-components.html"><span class="project-kind">界面开发</span><h3>Vue 组件实践</h3><p>围绕组件职责、状态和事件整理实现方式，探索浮动窗口与交互反馈。</p><span class="card-action">阅读组件笔记 <span aria-hidden="true">→</span></span></a>
 </div></section>
-<section class="resume-section latest" aria-labelledby="latest-title">
+<section data-reveal class="resume-section latest" aria-labelledby="latest-title">
 <div class="section-title"><h2 id="latest-title">最近的文章</h2><a class="text-link" href="archive.html">查看全部文章 →</a></div>
-<div class="post-list">{''.join(row(p) for p in posts[:4])}</div></section>"""
+<div class="post-list">{''.join(row(p) for p in posts[:4])}</div></section>
+</div>"""
 
 if OUT.exists():
     shutil.rmtree(OUT)

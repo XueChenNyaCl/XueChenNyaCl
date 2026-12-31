@@ -33,9 +33,7 @@ nav { display: flex; flex-wrap: wrap; gap: 4px; }
 nav a { padding: 8px 14px; border-radius: 9px; color: var(--muted); font-size: .93rem; font-weight: 550; transition: color 180ms, background 220ms var(--ease); }
 nav a:hover, nav a[aria-current="page"] { color: var(--ink); background: var(--accent-bg); }
 .page { max-width: 1160px !important; margin: auto !important; padding: 28px 24px 64px !important; min-height: 70vh; }
-.resume-hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 20px; padding: 40px 42px; border-radius: 22px; background: #202124; color: #f7f7f6; overflow: hidden; animation: arrive 550ms var(--ease) both; }
 .intro-label { margin: 0 0 13px; font-size: .82rem; font-weight: 600; color: #bfc0c2; letter-spacing: .08em; }
-.resume-hero h1 { margin: 0; color: #fafafa; font-family: var(--sans-font); font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.08; letter-spacing: -.065em; font-weight: 750; }
 .name-dot { color: #a2a3a6; }
 .role { margin: 12px 0 0; color: #e3e3e2; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 600; }
 .intro-text { max-width: 37em; margin: 15px 0 0; color: #bfc0c2; line-height: 1.85; font-size: 1rem; }
@@ -43,8 +41,6 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); background: var(--a
 .primary-link:hover { transform: translateY(-2px); background: white; }
 .primary-link span, .card-action span, .row-arrow { transition: transform 240ms var(--ease); }
 .primary-link:hover span, .project-card:hover .card-action span, .post-row:hover .row-arrow { transform: translateX(3px); }
-.hero-visual { display: grid; place-items: center; min-width: 0; }
-.hero-visual img { display: block; width: 100%; max-width: 440px; height: auto; margin: 0; }
 .resume-section { margin-top: 34px; scroll-margin-top: 20px; }
 .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
 .section-title h2 { margin: 0; font: 700 1.6rem/1.3 var(--sans-font); letter-spacing: -.04em; color: var(--ink); }
@@ -85,13 +81,10 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); background: var(--a
 .article-body img { max-width: 100%; height: auto; }
 .site-footer { background: var(--surface); border-top: 1px solid var(--line); }
 .footer-inner { min-height: 65px; color: var(--muted); font-size: .85rem; }
-@keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 760px) {
   .header-inner { min-height: 64px; flex-wrap: wrap; gap: 5px; padding: 10px 16px; }
   nav a { padding: 6px 10px; }
   .page { padding: 16px 16px 40px !important; }
-  .resume-hero { grid-template-columns: 1fr; padding: 25px 22px; gap: 10px; border-radius: 16px; }
-  .hero-visual img { max-width: 300px; }
   .skills-grid, .project-grid { grid-template-columns: 1fr; }
   .resume-section { margin-top: 26px; }
   .post-row { grid-template-columns: 1fr 20px; gap: 4px 10px; }
@@ -109,16 +102,12 @@ body > header > .header-inner:only-child { margin-block: 0; margin-inline: auto;
 header nav { padding: 0; }
 header nav a, header nav a:visited { display: inline-flex; margin: 0; padding: 8px 14px; border: 0; border-radius: 9px; color: var(--muted); }
 header nav a:hover, header nav a[aria-current="page"] { background: var(--accent-bg); color: var(--ink); }
-section.resume-hero, section.resume-section, section.inner-page { border: 0; }
-section.resume-hero:first-child { margin: 0; padding: 40px 42px; }
 section.resume-section, section.resume-section + section.resume-section { margin: 34px 0 0; padding: 0; }
 section.inner-page { margin: 22px auto 0; padding: 0; }
 article.inner-page { border: 0; padding: 0; border-radius: 0; }
 @media (max-width: 760px) {
-  section.resume-hero:first-child { padding: 25px 22px; }
   section.resume-section, section.resume-section + section.resume-section { margin-top: 26px; }
   header nav a, header nav a:visited { padding: 6px 10px; }
 }
 
 header nav a, header nav a:visited { text-decoration: none; }
-@media (max-width: 520px) { .hero-visual { display: none; } }

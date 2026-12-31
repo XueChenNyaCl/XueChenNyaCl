@@ -8,15 +8,16 @@
 <link rel="icon" type="image/svg+xml" href="../theme/favicon.svg">
 <link rel="stylesheet" href="../theme/simple.css">
 <link rel="stylesheet" href="../theme/site.css">
+<link rel="stylesheet" href="../theme/cinema.css">
 <script defer src="../theme/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">S</span>Sakuranya</a>
-<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../index.html#projects">项目实践</a><a href="../archive.html" aria-current="page">文章</a></nav>
+<nav aria-label="主导航"><a data-nav="home" href="../index.html">首页</a><a data-nav="projects" href="../index.html#projects">项目实践</a><a data-nav="archive" href="../archive.html" aria-current="page">文章</a></nav>
 </div></header>
-<main id="main" class="page"><article class="inner-page prose">
+<main id="main" class="page "><article class="inner-page prose">
 <a class="back" href="../archive.html">← 返回文章归档</a>
 <div class="post-meta"><span>开发笔记</span><time datetime="2026-12-20">2026-12-20</time></div>
 <h1>拆分 Vue 组件时我在想什么</h1><p class="lead">围绕职责、状态和复用，整理组件设计中的取舍。</p>
