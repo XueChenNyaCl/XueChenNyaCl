@@ -7,3 +7,14 @@ Docs
 /.claude*
 /.playwright*
 /.codex
+/_site/
+/__pycache__/
+
+/.local-archive/
+
+/assets/
+/config/
+/content/
+/icons/
+/tager/
+/.dsh/

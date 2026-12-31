@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none">
+<defs>
+ <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#e8dcf5"/><stop offset="1" stop-color="#c4b5e0"/></linearGradient>
+ <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7dc"/><stop offset="1" stop-color="#efbf9d"/></linearGradient>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#8f78b4" stroke-opacity=".2" stroke-width="1"/></pattern>
+ <clipPath id="disc"><circle cx="264" cy="160" r="81"/></clipPath>
+</defs>
+<path fill="url(#sky)" d="M0 0h480v360H0z"/><path fill="url(#grid)" d="M0 0h480v360H0z"/>
+<circle cx="264" cy="160" r="112" stroke="#987db9" stroke-dasharray="3 6"/>
+<circle cx="264" cy="160" r="81" fill="url(#moon)" stroke="#796189" stroke-width="1.5"/>
+<g clip-path="url(#disc)" stroke="#c68d85" stroke-opacity=".55">
+ <path d="M166 164q55-46 108-16t85-15M163 177q58-46 112-16t86-15M163 190q58-46 112-16t86-15M163 203q58-46 112-16t86-15M163 216q58-46 112-16t86-15"/>
+ <circle cx="235" cy="115" r="12"/><circle cx="235" cy="115" r="7"/><circle cx="291" cy="135" r="8"/>
+</g>
+<ellipse cx="264" cy="160" rx="143" ry="35" transform="rotate(-24 264 160)" stroke="#70588e" stroke-width="2"/>
+<circle cx="391" cy="114" r="6" fill="#77529e"/><circle cx="143" cy="206" r="4" fill="#77529e"/>
+<g stroke="#70588e" stroke-width="1.5">
+ <path d="M75 68v20m-10-10h20M405 226v16m-8-8h16M118 119v10m-5-5h10"/>
+ <path d="M355 51v14m-7-7h14"/>
+</g>
+<rect x="60" y="217" width="173" height="100" rx="12" fill="#a38cbd" opacity=".3" transform="translate(5 6)"/>
+<rect x="60" y="217" width="173" height="100" rx="12" fill="#faf3e9" stroke="#725b8b" stroke-width="1.5"/>
+<path d="M60 242h173" stroke="#b39bc8"/>
+<g fill="#ad8fc6"><circle cx="75" cy="230" r="3"/><circle cx="86" cy="230" r="3"/><circle cx="97" cy="230" r="3"/></g>
+<g stroke-linecap="round" stroke-width="3"><path d="m78 257-6 5 6 5m13-10 6 5-6 5" stroke="#75539c"/><path d="M108 262h82M78 281h53M140 281h60M78 296h82" stroke="#aa91bc"/></g>
+<g fill="#65517d" font-family="monospace" font-size="9" letter-spacing="1.5"><text x="22" y="28">FIG. 01</text><text x="362" y="337">ORBIT / 01</text></g>
+</svg>
