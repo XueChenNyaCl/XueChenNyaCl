@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="关于界面、代码与日常创造的个人手记">
 <title>把博客做得简单一点 · Sakuranya Notes</title>
+<link rel="icon" type="image/svg+xml" href="../theme/favicon.svg">
 <link rel="stylesheet" href="../theme/simple.css">
 <link rel="stylesheet" href="../theme/site.css">
 <script defer src="../theme/site.js"></script>
@@ -12,12 +13,24 @@
 <body>
 <a class="skip" href="#main">跳至正文</a>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>Sakuranya Notes</span></a>
-<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../archive.html" aria-current="page">文章</a><a href="../about.html">关于</a></nav>
+<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">S</span>Sakuranya</a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../index.html#projects">项目实践</a><a href="../archive.html" aria-current="page">文章</a></nav>
 </div></header>
-<main id="main"><article class="inner-page prose"><a class="back" href="../archive.html">← 返回文章归档</a>
-<div class="post-meta"><span class="tag">建站记录</span><time datetime="2026-12-12">2026-12-12</time></div>
-<h1>把博客做得简单一点</h1><p class="lead">从复杂页面回到静态文章，给写作留出更多空间。</p><h2>从内容出发</h2><p>博客首先是阅读文章的地方。清楚的目录、舒适的行宽和明确的标题，比堆叠功能更值得优先打磨。</p><h2>让发布可重复</h2><p>把文章与站点设置分开，构建时生成页面。这样新增文章只需要维护内容，预览和发布也可以使用同一套流程。</p><h2>为以后留余地</h2><p>简单的结构方便继续添加专题、代码示例和新的页面。每次扩展都可以先问一句，它是否真的让阅读或写作更方便。</p>
+<main id="main" class="page"><article class="inner-page prose">
+<a class="back" href="../archive.html">← 返回文章归档</a>
+<div class="post-meta"><span>建站记录</span><time datetime="2026-12-12">2026-12-12</time></div>
+<h1>把博客做得简单一点</h1><p class="lead">从复杂页面回到静态文章，给写作留出更多空间。</p>
+<div class="article-body"><h2>从内容出发</h2>
+<p>博客首先是阅读文章的地方。清楚的目录、舒适的行宽和明确的标题，比堆叠功能更值得优先打磨。</p>
+<h2>让发布可重复</h2>
+<p>把文章与站点设置分开，构建时生成页面。这样新增文章只需要维护内容，预览和发布也可以使用同一套流程。</p>
+<h2>为以后留余地</h2>
+<p>简单的结构方便继续添加专题、代码示例和新的页面。每次扩展都可以先问一句，它是否真的让阅读或写作更方便。</p>
+<h2>本地预览</h2>
+<pre><code class="language-bash">python3 build.py --sync-root
+python3 -m http.server 8000 --directory _site
+</code></pre>
+</div>
 <a class="back" href="../archive.html">← 返回文章归档</a></article></main>
-<footer class="site-footer"><div class="footer-inner"><span>✳ &nbsp;Sakuranya Notes</span><span>写下思考，保留过程。</span></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>Sakuranya Notes</span><span>个人主页与技术手记</span></div></footer>
 </body></html>

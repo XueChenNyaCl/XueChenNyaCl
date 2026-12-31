@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="关于界面、代码与日常创造的个人手记">
 <title>拆分 Vue 组件时我在想什么 · Sakuranya Notes</title>
+<link rel="icon" type="image/svg+xml" href="../theme/favicon.svg">
 <link rel="stylesheet" href="../theme/simple.css">
 <link rel="stylesheet" href="../theme/site.css">
 <script defer src="../theme/site.js"></script>
@@ -12,12 +13,31 @@
 <body>
 <a class="skip" href="#main">跳至正文</a>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>Sakuranya Notes</span></a>
-<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../archive.html" aria-current="page">文章</a><a href="../about.html">关于</a></nav>
+<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">S</span>Sakuranya</a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../index.html#projects">项目实践</a><a href="../archive.html" aria-current="page">文章</a></nav>
 </div></header>
-<main id="main"><article class="inner-page prose"><a class="back" href="../archive.html">← 返回文章归档</a>
-<div class="post-meta"><span class="tag">开发笔记</span><time datetime="2026-12-20">2026-12-20</time></div>
-<h1>拆分 Vue 组件时我在想什么</h1><p class="lead">围绕职责、状态和复用，整理组件设计中的取舍。</p><h2>先找变化的边界</h2><p>当一个页面同时负责展示、导航和数据转换时，修改很容易牵动其他部分。我会先辨认哪些行为经常一起变化，再决定组件的边界。</p><h2>让状态有归属</h2><p>共享状态可以放在共同的父级，局部状态则留在组件内部。清楚的属性和事件能让组件之间的关系更容易追踪。</p><h2>复用需要理由</h2><p>相似的外观不一定意味着相同的职责。等到几个真实场景出现共同规律，再提取公共部分，通常更容易得到合适的接口。</p>
+<main id="main" class="page"><article class="inner-page prose">
+<a class="back" href="../archive.html">← 返回文章归档</a>
+<div class="post-meta"><span>开发笔记</span><time datetime="2026-12-20">2026-12-20</time></div>
+<h1>拆分 Vue 组件时我在想什么</h1><p class="lead">围绕职责、状态和复用，整理组件设计中的取舍。</p>
+<div class="article-body"><h2>先找变化的边界</h2>
+<p>当一个页面同时负责展示、导航和数据转换时，修改很容易牵动其他部分。我会先辨认哪些行为经常一起变化，再决定组件的边界。</p>
+<h2>让状态有归属</h2>
+<p>共享状态可以放在共同的父级，局部状态则留在组件内部。清楚的属性和事件能让组件之间的关系更容易追踪。</p>
+<h2>复用需要理由</h2>
+<p>相似的外观不一定意味着相同的职责。等到几个真实场景出现共同规律，再提取公共部分，通常更容易得到合适的接口。</p>
+<h2>一个简单的接口</h2>
+<p>用属性传入数据，用事件通知父组件操作。</p>
+<pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+defineProps&lt;{ title: string }&gt;()
+const emit = defineEmits&lt;{ open: [] }&gt;()
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click=&quot;emit(&#39;open&#39;)&quot;&gt;{{ title }}&lt;/button&gt;
+&lt;/template&gt;
+</code></pre>
+</div>
 <a class="back" href="../archive.html">← 返回文章归档</a></article></main>
-<footer class="site-footer"><div class="footer-inner"><span>✳ &nbsp;Sakuranya Notes</span><span>写下思考，保留过程。</span></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>Sakuranya Notes</span><span>个人主页与技术手记</span></div></footer>
 </body></html>
